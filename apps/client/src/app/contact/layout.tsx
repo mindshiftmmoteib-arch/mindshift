@@ -8,12 +8,13 @@ export const metadata: Metadata = {
     languages: {
       'en': '/contact',
       'ar': '/ar/contact',
+      'x-default': '/contact',
     },
   },
   openGraph: {
     title: "Contact & Book Consultation | MINDSHIFT ARABIA",
     description: "Schedule your free consultation with Marshall Goldsmith certified coach Moteib bin Nasser AlAjmi.",
-    url: 'https://mindshiftarabia.com/contact',
+    url: 'https://www.mindshiftarabia.com/contact',
     type: 'website',
   },
 }

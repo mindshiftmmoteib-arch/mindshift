@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://mindshiftarabia.com'),
+  metadataBase: new URL('https://www.mindshiftarabia.com'),
   title: "MINDSHIFT ARABIA | Leadership Coaching",
   description: "Leadership coaching for balanced management. Moteib bin Nasser AlAjmi helps managers build balanced lives through proven coaching programs in Saudi Arabia.",
   icons: {
@@ -31,12 +31,13 @@ export const metadata: Metadata = {
     languages: {
       'en': '/',
       'ar': '/ar',
+      'x-default': '/',
     },
   },
   openGraph: {
     title: "MINDSHIFT ARABIA | Leadership Coaching",
     description: "Leadership coaching for balanced management. Moteib bin Nasser AlAjmi helps managers build balanced lives through proven coaching programs in Saudi Arabia.",
-    url: 'https://mindshiftarabia.com',
+    url: 'https://www.mindshiftarabia.com',
     images: [
       {
         url: "/logo.png",
@@ -67,8 +68,8 @@ export default function RootLayout({
     "@type": "Organization",
     "name": "MINDSHIFT ARABIA",
     "alternateName": "MindShift Arabia",
-    "url": "https://mindshiftarabia.com",
-    "logo": "https://mindshiftarabia.com/logo.png",
+    "url": "https://www.mindshiftarabia.com",
+    "logo": "https://www.mindshiftarabia.com/logo.png",
     "description": "Leadership coaching for balanced management helping managers build balanced lives through proven coaching programs",
     "founder": {
       "@type": "Person",
@@ -89,7 +90,7 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "name": "MINDSHIFT ARABIA",
-    "image": "https://mindshiftarabia.com/logo.png",
+    "image": "https://www.mindshiftarabia.com/logo.png",
     "description": "Leadership coaching programs for managers in Saudi Arabia. Marshall Goldsmith certified executive coaching services.",
     "address": {
       "@type": "PostalAddress",
@@ -100,7 +101,7 @@ export default function RootLayout({
       "@type": "GeoCoordinates",
       "addressCountry": "SA"
     },
-    "url": "https://mindshiftarabia.com",
+    "url": "https://www.mindshiftarabia.com",
     "priceRange": "$$",
     "serviceType": [
       "Executive Coaching",

@@ -42,19 +42,19 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       "@type": "Person",
       "name": "Moteib bin Nasser AlAjmi",
       "jobTitle": "Marshall Goldsmith Certified Executive Coach",
-      "url": "https://mindshiftarabia.com/coach"
+      "url": "https://www.mindshiftarabia.com/coach"
     },
     "publisher": {
       "@type": "Organization",
       "name": "MINDSHIFT ARABIA",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://mindshiftarabia.com/logo.png"
+        "url": "https://www.mindshiftarabia.com/logo.png"
       }
     },
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": `https://mindshiftarabia.com/blog/${slug}`
+      "@id": `https://www.mindshiftarabia.com/blog/${slug}`
     },
     "keywords": "leadership coaching, management, work-life balance, Saudi Arabia, executive coaching"
   };
@@ -135,6 +135,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       languages: {
         'en': `/blog/${slug}`,
         'ar': `/ar/blog/${slug}`,
+        'x-default': `/blog/${slug}`,
       },
     },
     openGraph: {
@@ -143,7 +144,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       type: 'article',
       publishedTime: article.publishedDate,
       authors: ['Moteib bin Nasser AlAjmi'],
-      url: `https://mindshiftarabia.com/blog/${slug}`,
+      url: `https://www.mindshiftarabia.com/blog/${slug}`,
     },
   };
 }

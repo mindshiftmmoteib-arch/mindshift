@@ -8,12 +8,13 @@ export const metadata: Metadata = {
     languages: {
       'en': '/coach',
       'ar': '/ar/coach',
+      'x-default': '/coach',
     },
   },
   openGraph: {
     title: "About Coach Moteib bin Nasser AlAjmi | MINDSHIFT ARABIA",
     description: "Meet Moteib bin Nasser AlAjmi, Marshall Goldsmith certified executive coach from Saudi Arabia.",
-    url: 'https://mindshiftarabia.com/coach',
+    url: 'https://www.mindshiftarabia.com/coach',
     type: 'profile',
   },
 }

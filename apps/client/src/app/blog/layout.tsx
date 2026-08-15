@@ -8,12 +8,13 @@ export const metadata: Metadata = {
     languages: {
       'en': '/blog',
       'ar': '/ar/blog',
+      'x-default': '/blog',
     },
   },
   openGraph: {
     title: "Leadership Insights Blog | MINDSHIFT ARABIA",
     description: "Discover transformative ideas and practical wisdom for leadership excellence.",
-    url: 'https://mindshiftarabia.com/blog',
+    url: 'https://www.mindshiftarabia.com/blog',
     type: 'website',
   },
 }
