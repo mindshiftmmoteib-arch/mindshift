@@ -1,7 +1,9 @@
 ﻿import type { Metadata } from "next";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-import { Geist, Geist_Mono } from "next/font/google";
+import LocaleDirection from "../components/LocaleDirection";
+import RouteLoader from "../components/RouteLoader";
+import { Geist, Geist_Mono, Anton, Fraunces } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
@@ -13,6 +15,18 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const anton = Anton({
+  variable: "--font-anton",
+  weight: "400",
+  subsets: ["latin"],
+});
+
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
@@ -127,11 +141,13 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
         />
       </head>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#f8f4ed] text-slate-900 min-h-screen flex flex-col`}>
-        <div className="sticky top-0 z-50">
+      <body className={`${geistSans.variable} ${geistMono.variable} ${anton.variable} ${fraunces.variable} antialiased bg-[#F2EAD9] text-slate-900 min-h-screen flex flex-col`}>
+        <LocaleDirection />
+        <RouteLoader />
+        <div className="fixed top-0 inset-x-0 z-50">
           <Header />
         </div>
-        <div className="flex-1 mx-auto w-full max-w-7xl px-3 sm:px-4 md:px-6 py-4 sm:py-6">
+        <div className="flex-1 mx-auto w-full max-w-7xl px-3 sm:px-4 md:px-6 pt-[84px] sm:pt-[92px] pb-4 sm:pb-6">
           {children}
         </div>
         <Footer />

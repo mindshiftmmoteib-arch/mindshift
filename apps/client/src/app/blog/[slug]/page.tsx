@@ -60,54 +60,52 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+    <div className="space-y-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div className="max-w-4xl mx-auto">
         <Link
           href="/blog"
-          className="inline-flex items-center gap-2 text-amber-600 hover:text-amber-700 font-semibold mb-8 transition-colors"
+          className="inline-flex items-center gap-2 text-[#8a9b7a] hover:text-[#0D1A12] font-semibold mb-8 transition-colors"
         >
-          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-          </svg>
+          <span aria-hidden="true">←</span>
           Back to Blog
         </Link>
 
-        <article className="p-6 sm:p-8 md:p-12">
-          <header className="mb-8 pb-8 border-b-2 border-amber-500/20">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-4 leading-tight">
+        <article className="rounded-[2rem] bg-white shadow-sm p-6 sm:p-8 md:p-12">
+          <header className="mb-8 pb-8 border-b border-slate-200">
+            <h1
+              className="uppercase leading-[0.98] text-[#0D1A12] mb-4"
+              style={{ fontFamily: 'var(--font-anton)', fontSize: 'clamp(2rem, 5vw, 3.5rem)' }}
+            >
               {article.titleEn}
             </h1>
-            <div className="flex items-center gap-2 text-slate-600">
-              <svg className="w-5 h-5 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-              <time dateTime={article.publishedDate || undefined} className="font-medium">
-                {new Date(article.publishedDate || Date.now()).toLocaleDateString('en-US', {
-                  year: 'numeric',
-                  month: 'long',
-                  day: 'numeric',
-                })}
-              </time>
-            </div>
+            <time
+              dateTime={article.publishedDate || undefined}
+              className="inline-block px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] rounded-full text-[#0D1A12]"
+              style={{ background: '#F5E6A3' }}
+            >
+              {new Date(article.publishedDate || Date.now()).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+              })}
+            </time>
           </header>
 
           <div
-            className="prose prose-lg prose-slate max-w-none prose-headings:font-bold prose-headings:text-slate-900 prose-p:text-slate-800 prose-a:text-amber-600 hover:prose-a:text-amber-700 prose-strong:text-slate-900"
+            className="prose prose-lg prose-slate max-w-none prose-headings:font-bold prose-headings:text-[#0D1A12] prose-p:text-slate-800 prose-a:text-[#8a9b7a] hover:prose-a:text-[#0D1A12] prose-strong:text-slate-900"
             dangerouslySetInnerHTML={{ __html: htmlContent }}
           />
 
-          <footer className="mt-12 pt-8 border-t-2 border-amber-500/20">
+          <footer className="mt-12 pt-8 border-t border-slate-200">
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 text-amber-600 hover:text-amber-700 font-semibold transition-colors"
+              className="inline-flex items-center gap-2 text-[#8a9b7a] hover:text-[#0D1A12] font-semibold transition-colors"
             >
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
+              <span aria-hidden="true">←</span>
               Back to Blog
             </Link>
           </footer>

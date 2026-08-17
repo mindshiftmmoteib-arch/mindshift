@@ -51,40 +51,42 @@ export default function NewsletterSignup({ isArabic = false, compact = false }: 
   if (compact) {
     // Compact version for footer
     return (
-      <div className="w-full max-w-lg mx-auto">
-        <form onSubmit={handleSubmit} className="space-y-3">
-          <div className="flex gap-2">
-            <input
-              type="email"
-              id="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              className="flex-1 px-3 py-2 text-sm border border-white/20 bg-white/10 text-white placeholder:text-white/60 rounded-lg focus:ring-2 focus:ring-amber-400 focus:border-transparent"
-              placeholder={isArabic ? 'بريدك الإلكتروني' : 'Your email'}
-              dir="ltr"
-            />
-            <button
-              type="submit"
-              disabled={status === 'loading'}
-              className="px-6 py-2 text-sm bg-gradient-to-r from-yellow-400 to-amber-500 text-slate-900 font-semibold rounded-lg hover:brightness-105 disabled:opacity-50 disabled:cursor-not-allowed transition-all whitespace-nowrap"
-            >
-              {status === 'loading'
-                ? (isArabic ? 'إرسال...' : 'Sending...')
-                : (isArabic ? 'اشترك' : 'Subscribe')}
-            </button>
-          </div>
-
-          {message && (
-            <div
-              className={`p-2 rounded-lg text-center text-sm font-medium ${
-                status === 'success' ? 'bg-green-500/20 text-green-100 border border-green-400/30' : 'bg-red-500/20 text-red-100 border border-red-400/30'
-              }`}
-            >
-              {message}
-            </div>
-          )}
+      <div className="w-full max-w-md mx-auto">
+        <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2.5">
+          <input
+            type="email"
+            id="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+            className="flex-1 px-5 py-3 text-sm rounded-full border border-white/15 bg-white/10 text-[#F2EAD9] placeholder:text-[#F2EAD9]/50 focus:outline-none focus:ring-2 focus:ring-[#F5E6A3] focus:border-transparent transition-all"
+            placeholder={isArabic ? 'بريدك الإلكتروني' : 'Your email'}
+            dir="ltr"
+          />
+          <button
+            type="submit"
+            disabled={status === 'loading'}
+            className="px-6 py-3 text-sm rounded-full font-semibold text-[#0D1A12] hover:brightness-105 disabled:opacity-50 disabled:cursor-not-allowed transition-all whitespace-nowrap shadow"
+            style={{ background: '#F5E6A3' }}
+          >
+            {status === 'loading'
+              ? (isArabic ? 'إرسال...' : 'Sending...')
+              : (isArabic ? 'اشترك' : 'Subscribe')}
+          </button>
         </form>
+
+        {message && (
+          <div
+            className={`mt-3 px-4 py-2 rounded-full text-center text-sm font-medium ${
+              status === 'success'
+                ? 'text-[#0D1A12]'
+                : 'text-[#0D1A12]'
+            }`}
+            style={{ background: status === 'success' ? '#B9C9A8' : '#F0C9B8' }}
+          >
+            {message}
+          </div>
+        )}
       </div>
     );
   }
@@ -94,7 +96,7 @@ export default function NewsletterSignup({ isArabic = false, compact = false }: 
     <div className="w-full max-w-md mx-auto">
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label htmlFor="name" className="block text-sm font-medium text-slate-700 mb-2">
+          <label htmlFor="name" className="block text-xs font-semibold uppercase tracking-[0.15em] text-[#8a9b7a] mb-2">
             {isArabic ? 'الاسم (اختياري)' : 'Name (optional)'}
           </label>
           <input
@@ -102,14 +104,14 @@ export default function NewsletterSignup({ isArabic = false, compact = false }: 
             id="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full px-4 py-2 border border-gray-300 bg-white text-slate-900 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="w-full px-5 py-3 rounded-full border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F5E6A3] focus:border-transparent transition-all"
             placeholder={isArabic ? 'أدخل اسمك' : 'Enter your name'}
             dir={isArabic ? 'rtl' : 'ltr'}
           />
         </div>
 
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-2">
+          <label htmlFor="email" className="block text-xs font-semibold uppercase tracking-[0.15em] text-[#8a9b7a] mb-2">
             {isArabic ? 'البريد الإلكتروني *' : 'Email Address *'}
           </label>
           <input
@@ -118,7 +120,7 @@ export default function NewsletterSignup({ isArabic = false, compact = false }: 
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            className="w-full px-4 py-2 border border-gray-300 bg-white text-slate-900 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="w-full px-5 py-3 rounded-full border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F5E6A3] focus:border-transparent transition-all"
             placeholder={isArabic ? 'أدخل بريدك الإلكتروني' : 'Enter your email address'}
             dir="ltr"
           />
@@ -127,7 +129,8 @@ export default function NewsletterSignup({ isArabic = false, compact = false }: 
         <button
           type="submit"
           disabled={status === 'loading'}
-          className="w-full px-6 py-3 bg-gradient-to-r from-yellow-400 to-amber-500 text-slate-900 font-semibold rounded-lg hover:brightness-105 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg"
+          className="w-full px-6 py-3 rounded-full font-semibold text-[#0D1A12] hover:brightness-105 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg"
+          style={{ background: '#F5E6A3' }}
         >
           {status === 'loading'
             ? (isArabic ? 'جاري الإرسال...' : 'Subscribing...')
@@ -136,9 +139,8 @@ export default function NewsletterSignup({ isArabic = false, compact = false }: 
 
         {message && (
           <div
-            className={`p-3 rounded-lg text-center font-medium ${
-              status === 'success' ? 'bg-green-100 text-green-800 border border-green-300' : 'bg-red-100 text-red-800 border border-red-300'
-            }`}
+            className="px-4 py-2.5 rounded-full text-center text-sm font-medium text-[#0D1A12]"
+            style={{ background: status === 'success' ? '#B9C9A8' : '#F0C9B8' }}
           >
             {message}
           </div>
