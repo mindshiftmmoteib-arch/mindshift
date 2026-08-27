@@ -27,11 +27,6 @@ export default function LandingPage() {
           <source src="/hero-video.webm" type="video/webm" />
         </video>
         <div
-          className="absolute inset-0"
-          style={{ background: 'linear-gradient(180deg, rgba(13,26,18,0.05) 0%, rgba(13,26,18,0.05) 40%, rgba(13,26,18,0.75) 100%)' }}
-        />
-
-        <div
           className={`relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-8 pb-14 sm:pb-20 text-center transition-all duration-1000 ease-out ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
@@ -40,15 +35,15 @@ export default function LandingPage() {
             className="uppercase leading-[0.95] tracking-tight text-[#F2EAD9]"
             style={{ fontFamily: 'var(--font-anton)', fontSize: 'clamp(2.5rem, 7vw, 5.5rem)' }}
           >
-            Balance is a
+            The path to
             <br />
-            leadership skill.
+            your next promotion.
           </h1>
           <p
             className="mt-5 max-w-2xl mx-auto text-lg sm:text-2xl text-[#F2EAD9]/90"
             style={{ fontFamily: 'var(--font-fraunces)', fontStyle: 'italic' }}
           >
-            And it starts with a choice, guided by Moteib bin Nasser AlAjmi.
+            Leadership coaching that turns ambitious managers into the leaders their organizations promote — guided by Moteib bin Nasser AlAjmi.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link

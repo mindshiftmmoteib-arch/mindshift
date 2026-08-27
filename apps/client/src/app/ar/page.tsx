@@ -43,10 +43,6 @@ export default function ArabicLandingPage() {
         >
           <source src="/hero-video.webm" type="video/webm" />
         </video>
-        <div
-          className="absolute inset-0"
-          style={{ background: 'linear-gradient(180deg, rgba(13,26,18,0.05) 0%, rgba(13,26,18,0.05) 40%, rgba(13,26,18,0.75) 100%)' }}
-        />
 
         <div
           className={`relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-8 pb-14 sm:pb-20 text-center transition-all duration-1000 ease-out ${
@@ -57,10 +53,10 @@ export default function ArabicLandingPage() {
             className="leading-[1.05] tracking-tight text-[#F2EAD9] font-extrabold"
             style={{ fontSize: 'clamp(2.25rem, 6.5vw, 4.75rem)' }}
           >
-            التوازن مهارة قيادية.
+            طريقك إلى ترقيتك القادمة.
           </h1>
           <p className="mt-5 max-w-2xl mx-auto text-lg sm:text-2xl text-[#F2EAD9]/90 italic font-medium">
-            وكل شيء يبدأ باختيار، بصحبة الكوتش متعب بن ناصر العجمي.
+            تدريب قيادي يحوّل المدراء الطموحين إلى القادة الذين تختارهم مؤسساتهم للترقية، بصحبة الكوتش متعب بن ناصر العجمي.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
